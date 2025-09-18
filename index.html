@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwachScan - Smart Waste Segregation Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h3>Trash2Eco</h3>
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="showSection('landing')">Home</a>
+                <a href="#" onclick="showSection('citizen-login')">Citizen Portal</a>
+                <a href="#" onclick="showSection('ulb-login')">ULB Dashboard</a>
+                <a href="#" onclick="showSection('about')">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <section id="landing" class="section active">
+        <div class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Transforming Urban Waste Management</h1>
+                    <div class="problem-stat">
+                        <h2>70% of urban waste systems affected by improper segregation</h2>
+                    </div>
+                    <p class="hero-description">AI-powered waste segregation monitoring that empowers citizens and helps ULBs achieve better compliance</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">160,039</div>
+                        <div class="stat-label">Tonnes Daily Waste</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">95.4%</div>
+                        <div class="stat-label">Collection Efficiency</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50%</div>
+                        <div class="stat-label">Waste Treated</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">31.7%</div>
+                        <div class="stat-label">Unaccounted</div>
+                    </div>
+                </div>
+
+                <div class="solution-benefits">
+                    <div class="benefit-card">
+                        <h4>For Citizens</h4>
+                        <ul>
+                            <li>Easy waste classification with AI</li>
+                            <li>Earn points for proper segregation</li>
+                            <li>Track environmental impact</li>
+                            <li>Join community leaderboards</li>
+                        </ul>
+                    </div>
+                    <div class="benefit-card">
+                        <h4>For ULBs</h4>
+                        <ul>
+                            <li>Real-time compliance monitoring</li>
+                            <li>Ward-wise performance analytics</li>
+                            <li>Automated violation alerts</li>
+                            <li>Comprehensive reporting</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="cta-buttons">
+                    <button class="btn btn--primary btn--lg" onclick="showSection('citizen-login')">
+                        Try Citizen Portal
+                    </button>
+                    <button class="btn btn--outline btn--lg" onclick="showSection('ulb-login')">
+                        View ULB Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Citizen Login -->
+    <section id="citizen-login" class="section">
+        <div class="container">
+            <div class="login-container">
+                <div class="login-card">
+                    <h2>Citizen Portal Signup</h2>
+                    <p>Enter your phone number to access your dashboard</p>
+                    <form class="login-form" onsubmit="citizenLogin(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="citizen-phone">Phone Number</label>
+                            <input type="tel" id="citizen-phone" class="form-control" placeholder="Enter 10-digit phone number" maxlength="10">
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Signup (Demo)</button>
+                    </form>
+                    <p class="demo-note">Demo Mode: Enter any 10-digit number</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Citizen Dashboard -->
+    <section id="citizen-dashboard" class="section">
+        <div class="mobile-container">
+            <div class="mobile-header">
+                <h3>My Dashboard</h3>
+                <div class="user-info">
+                    <span id="citizen-name">Rajesh Kumar</span>
+                    <button class="btn btn--sm" onclick="showSection('citizen-login')">Signout</button>
+                </div>
+            </div>
+            
+            <div class="citizen-stats">
+                <div class="stat-card-mobile">
+                    <div class="stat-number" id="compliance-score">85</div>
+                    <div class="stat-label">Compliance Score</div>
+                </div>
+                <div class="stat-card-mobile">
+                    <div class="stat-number" id="total-scans">127</div>
+                    <div class="stat-label">Total Scans</div>
+                </div>
+                <div class="stat-card-mobile">
+                    <div class="stat-number" id="points-earned">1,250</div>
+                    <div class="stat-label">Points Earned</div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn--primary btn--full-width" onclick="showSection('waste-scanner')">
+                    📱 Scan Waste
+                </button>
+                <button class="btn btn--outline btn--full-width" onclick="showSection('citizen-profile')">
+                    👤 My Profile
+                </button>
+                <button class="btn btn--outline btn--full-width" onclick="showSection('leaderboard')">
+                    🏆 Leaderboard
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Waste Scanner -->
+    <section id="waste-scanner" class="section">
+        <div class="mobile-container">
+            <div class="mobile-header">
+                <button class="btn btn--sm" onclick="showSection('citizen-dashboard')">← Back</button>
+                <h3>Scan Waste</h3>
+            </div>
+            
+            <div class="scanner-content">
+                <div class="upload-area" onclick="document.getElementById('waste-image').click()">
+                    <div class="upload-placeholder" id="upload-placeholder">
+                        <div class="upload-icon">📸</div>
+                        <p>Tap to upload waste image</p>
+                        <p class="upload-hint">Support: JPG, PNG</p>
+                    </div>
+                    <img id="preview-image" class="preview-image hidden" alt="Waste preview">
+                </div>
+                <input type="file" id="waste-image" accept="image/*" onchange="previewImage(event)" style="display: none;">
+                
+                <button class="btn btn--primary btn--full-width" id="analyze-btn" onclick="analyzeWaste()" disabled>
+                    Analyze Waste
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Waste Results -->
+    <section id="waste-results" class="section">
+        <div class="mobile-container">
+            <div class="mobile-header">
+                <button class="btn btn--sm" onclick="showSection('waste-scanner')">← Scan Again</button>
+                <h3>Scan Results</h3>
+            </div>
+            
+            <div class="results-content">
+                <div class="result-card">
+                    <div class="waste-type" id="waste-type">Wet Waste</div>
+                    <div class="confidence-score">
+                        <span>Confidence: </span>
+                        <span id="confidence">94%</span>
+                    </div>
+                </div>
+                
+                <div class="tips-section">
+                    <h4>💡 Tips for Better Segregation</h4>
+                    <p id="segregation-tips">Great! Organic waste perfect for composting. Include food scraps, vegetable peels, and biodegradable materials.</p>
+                </div>
+                
+                <div class="points-earned-section">
+                    <div class="points-badge">+10 Points Earned!</div>
+                </div>
+                
+                <button class="btn btn--primary btn--full-width" onclick="returnToDashboard()">
+                    Return to Dashboard
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Citizen Profile -->
+    <section id="citizen-profile" class="section">
+        <div class="mobile-container">
+            <div class="mobile-header">
+                <button class="btn btn--sm" onclick="showSection('citizen-dashboard')">← Back</button>
+                <h3>My Profile</h3>
+            </div>
+            
+            <div class="profile-content">
+                <div class="profile-stats">
+                    <div class="profile-item">
+                        <span class="label">Name:</span>
+                        <span id="profile-name">Rajesh Kumar</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="label">Ward:</span>
+                        <span id="profile-ward">Ward 15</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="label">Member Since:</span>
+                        <span>March 2024</span>
+                    </div>
+                </div>
+                
+                <div class="achievements">
+                    <h4>🏅 Achievements</h4>
+                    <div class="achievement-list">
+                        <div class="achievement-item">Green Warrior - 100+ Scans</div>
+                        <div class="achievement-item">Consistency Champion - 30 Days</div>
+                        <div class="achievement-item">Perfect Score - 90%+ Compliance</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section id="leaderboard" class="section">
+        <div class="mobile-container">
+            <div class="mobile-header">
+                <button class="btn btn--sm" onclick="showSection('citizen-dashboard')">← Back</button>
+                <h3>Leaderboard</h3>
+            </div>
+            
+            <div class="leaderboard-content">
+                <div class="leaderboard-list">
+                    <div class="leaderboard-item rank-1">
+                        <div class="rank">🥇</div>
+                        <div class="user-info">
+                            <div class="name">Priya Sharma</div>
+                            <div class="ward">Ward 12</div>
+                        </div>
+                        <div class="score">92%</div>
+                    </div>
+                    
+                    <div class="leaderboard-item rank-2">
+                        <div class="rank">🥈</div>
+                        <div class="user-info">
+                            <div class="name">Rajesh Kumar</div>
+                            <div class="ward">Ward 15</div>
+                        </div>
+                        <div class="score">85%</div>
+                    </div>
+                    
+                    <div class="leaderboard-item rank-3">
+                        <div class="rank">🥉</div>
+                        <div class="user-info">
+                            <div class="name">Amit Patel</div>
+                            <div class="ward">Ward 8</div>
+                        </div>
+                        <div class="score">78%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ULB Login -->
+    <section id="ulb-login" class="section">
+        <div class="container">
+            <div class="login-container">
+                <div class="login-card">
+                    <h2>ULB Dashboard Signup</h2>
+                    <p>Signup to access administrative dashboard</p>
+                    <form class="login-form" onsubmit="ulbLogin(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="ulb-username">Username</label>
+                            <input type="text" id="ulb-username" class="form-control" placeholder="Enter username">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="ulb-password">Password</label>
+                            <input type="password" id="ulb-password" class="form-control" placeholder="Enter password">
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Signup (Demo)</button>
+                    </form>
+                    <p class="demo-note">Demo Mode: Use any credentials</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ULB Dashboard -->
+    <section id="ulb-dashboard" class="section">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>ULB Dashboard</h2>
+                <div class="dashboard-nav">
+                    <button class="nav-btn active" onclick="showULBSection('overview')">Overview</button>
+                    <button class="nav-btn" onclick="showULBSection('analytics')">Analytics</button>
+                    <button class="nav-btn" onclick="showULBSection('reports')">Reports</button>
+                    <button class="nav-btn" onclick="showULBSection('alerts')">Alerts</button>
+                    <button class="btn btn--sm" onclick="showSection('ulb-login')">Signout</button>
+                </div>
+            </div>
+
+            <!-- Overview Tab -->
+            <div id="ulb-overview" class="ulb-tab active">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-number">15,247</div>
+                        <div class="metric-label">Total Households</div>
+                        <div class="metric-change positive">+2.3%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">8,934</div>
+                        <div class="metric-label">Active Users</div>
+                        <div class="metric-change positive">+5.1%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">78.5%</div>
+                        <div class="metric-label">Avg Compliance</div>
+                        <div class="metric-change negative">-1.2%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">1,456</div>
+                        <div class="metric-label">Daily Scans</div>
+                        <div class="metric-change positive">+8.7%</div>
+                    </div>
+                </div>
+
+                <div class="ward-status">
+                    <h3>Ward-wise Performance</h3>
+                    <div class="ward-list">
+                        <div class="ward-item">
+                            <div class="ward-info">
+                                <span class="ward-name">Ward 1</span>
+                                <span class="ward-households">850 households</span>
+                            </div>
+                            <div class="compliance-bar">
+                                <div class="compliance-fill" style="width: 78%"></div>
+                                <span class="compliance-text">78%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="ward-item">
+                            <div class="ward-info">
+                                <span class="ward-name">Ward 2</span>
+                                <span class="ward-households">920 households</span>
+                            </div>
+                            <div class="compliance-bar">
+                                <div class="compliance-fill" style="width: 85%"></div>
+                                <span class="compliance-text">85%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="ward-item">
+                            <div class="ward-info">
+                                <span class="ward-name">Ward 3</span>
+                                <span class="ward-households">760 households</span>
+                            </div>
+                            <div class="compliance-bar">
+                                <div class="compliance-fill" style="width: 72%"></div>
+                                <span class="compliance-text">72%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="ward-item">
+                            <div class="ward-info">
+                                <span class="ward-name">Ward 4</span>
+                                <span class="ward-households">1,100 households</span>
+                            </div>
+                            <div class="compliance-bar">
+                                <div class="compliance-fill" style="width: 90%"></div>
+                                <span class="compliance-text">90%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="ulb-analytics" class="ulb-tab">
+                <div class="analytics-container">
+                    <div class="chart-section">
+                        <h3>Compliance Trends</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="complianceChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-section">
+                        <h3>State-wise Compliance</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="stateChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="ulb-reports" class="ulb-tab">
+                <div class="reports-section">
+                    <h3>Generate Reports</h3>
+                    <div class="report-options">
+                        <button class="btn btn--primary" onclick="downloadReport('compliance')">
+                            📊 Compliance Report
+                        </button>
+                        <button class="btn btn--primary" onclick="downloadReport('ward')">
+                            🗺️ Ward Performance
+                        </button>
+                        <button class="btn btn--primary" onclick="downloadReport('monthly')">
+                            📅 Monthly Summary
+                        </button>
+                    </div>
+                    
+                    <div class="recent-reports">
+                        <h4>Recent Reports</h4>
+                        <div class="report-list">
+                            <div class="report-item">
+                                <span>Compliance Report - August 2024</span>
+                                <button class="btn btn--sm btn--outline">Download</button>
+                            </div>
+                            <div class="report-item">
+                                <span>Ward Performance - July 2024</span>
+                                <button class="btn btn--sm btn--outline">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts Tab -->
+            <div id="ulb-alerts" class="ulb-tab">
+                <div class="alerts-section">
+                    <h3>Alert Management</h3>
+                    <div class="alert-composer">
+                        <textarea class="form-control" placeholder="Compose alert message..."></textarea>
+                        <div class="alert-options">
+                            <select class="form-control">
+                                <option>All Wards</option>
+                                <option>Ward 1</option>
+                                <option>Ward 2</option>
+                                <option>Ward 3</option>
+                                <option>Ward 4</option>
+                            </select>
+                            <button class="btn btn--primary">Send Alert</button>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-alerts">
+                        <h4>Recent Alerts</h4>
+                        <div class="alert-list">
+                            <div class="alert-item">
+                                <div class="alert-content">
+                                    <strong>Reminder: Proper Waste Segregation</strong>
+                                    <p>Please ensure proper segregation of wet and dry waste</p>
+                                    <span class="alert-time">2 hours ago • All Wards</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2>About Trash2Eco</h2>
+            <div class="about-content">
+                <p>Trash2Eco is an AI-powered waste segregation monitoring system that bridges the gap between citizens and Urban Local Bodies (ULBs) in achieving effective waste management.</p>
+                
+                <div class="competitor-comparison">
+                    <h3>How We Compare</h3>
+                    <div class="competitor-grid">
+                        <div class="competitor-card">
+                            <h4>Ajeevi Swachh</h4>
+                            <p class="competitor-type">IoT Platform</p>
+                            <p class="limitation">Limited household integration, High setup cost</p>
+                        </div>
+                        
+                        <div class="competitor-card">
+                            <h4>Convexicon SSWM</h4>
+                            <p class="competitor-type">IoT + GPS</p>
+                            <p class="limitation">High implementation cost, Complex setup</p>
+                        </div>
+                        
+                        <div class="competitor-card">
+                            <h4>Aakri (ReSL)</h4>
+                            <p class="competitor-type">Mobile App</p>
+                            <p class="limitation">Limited to recyclables only</p>
+                        </div>
+                        
+                        <div class="competitor-card highlight">
+                            <h4>Trash2Eco</h4>
+                            <p class="competitor-type">AI + Mobile Platform</p>
+                            <p class="advantage">Complete household integration, Low cost, Easy setup</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
